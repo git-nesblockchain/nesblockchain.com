@@ -1,0 +1,13 @@
+**
+!index.html
+!privacy/
+!privacy/index.html
+!terms/
+!terms/index.html
+!blockchain/
+!blockchain/index.html
+!blockchain/server.js
+!docker/
+!docker/web.Dockerfile
+!docker/blockchain.Dockerfile
+!docker/nginx.conf
