@@ -19,11 +19,8 @@ main{width:min(520px,100%);background:rgba(14,29,49,.96);border:1px solid var(--
   <h1>เชื่อมต่อด้วย ORCID</h1>
   <p class="muted">ใช้ ORCID iD เพื่อยืนยันตัวตนและเข้าสู่ระบบ NES Blockchain</p>
   <div class="notice"><strong>เว็บไซต์ทดสอบ:</strong> การเชื่อมต่อจะดำเนินการผ่าน NES Authentication ที่ auth.nesblockchain.com และ ORCID โดยตรง ขณะนี้เว็บไซต์ยังไม่เปิดให้บริการสาธารณะ</div>
-  <a class="orcid" href="https://auth.nesblockchain.com/" rel="noopener">
-    <img src="https://orcid.org/assets/vectors/orcid.logo.icon.svg" alt="">
-    <span>Connect with ORCID</span>
-  </a>
-  <p class="muted">เมื่อกดปุ่ม ระบบจะส่งต่อไปยัง ORCID เพื่อเข้าสู่ระบบและอนุญาตการเชื่อมต่อ จากนั้นจะกลับมายัง NES Authentication</p>
+  <nes-orcid-connect auth-url="https://auth.nesblockchain.com/"></nes-orcid-connect>
+  <script src="/widgets/orcid-connect.js" defer></script>
   <a class="back" href="/">← กลับหน้าเว็บไซต์</a>
   <p class="foot">NES ใช้ ORCID สำหรับยืนยัน ORCID iD เท่านั้น ไม่ขอรหัสผ่าน ORCID และไม่ขอ Seed Phrase หรือ Private Key ของ Wallet</p>
 </main>
