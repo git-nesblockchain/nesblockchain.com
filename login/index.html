@@ -4,52 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>NES Blockchain | Login Test</title>
+<title>NES Blockchain | ORCID Connect</title>
 <style>
 :root{color-scheme:dark;--bg:#07111f;--panel:#0e1d31;--line:#29435f;--text:#edf6ff;--muted:#a9bdd3;--accent:#6be0c7;--blue:#8bb7ff}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#173a56 0,transparent 42%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:center;padding:24px}
 main{width:min(520px,100%);background:rgba(14,29,49,.96);border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:0 24px 80px #0006}
 .brand{font-weight:800;letter-spacing:.08em}.brand span{color:var(--accent)}h1{margin:18px 0 6px;font-size:2rem}.muted{color:var(--muted)}.notice{margin:20px 0;padding:13px 15px;border:1px solid #8a6b2b;background:#6d4d171f;border-radius:12px;color:#f4d99b;font-size:.92rem}
-.providers{display:grid;gap:12px;margin:22px 0}.provider{width:100%;padding:15px 17px;border:1px solid var(--line);border-radius:12px;background:#10243b;color:var(--text);text-align:left;font:inherit;display:flex;justify-content:space-between;align-items:center}.provider:disabled{opacity:.62;cursor:not-allowed}.provider.primary{border-color:#398e82}.provider small{display:block;color:var(--muted);margin-top:3px}
-button.wallet{cursor:pointer}.wallet:hover{border-color:var(--accent)}.status{margin-top:14px;padding:12px;border-radius:10px;background:#071827;color:var(--muted);overflow-wrap:anywhere}.back{display:inline-block;margin-top:22px;color:var(--blue);text-decoration:none}.foot{font-size:.82rem;color:var(--muted);margin-top:22px}
+.orcid{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin:22px 0;padding:16px 18px;border-radius:12px;background:#a6ce39;color:#17220a;text-decoration:none;font-weight:800;font-size:1.05rem}.orcid:hover{filter:brightness(1.06)}.orcid img{width:27px;height:27px}.back{display:inline-block;margin-top:18px;color:var(--blue);text-decoration:none}.foot{font-size:.82rem;color:var(--muted);margin-top:22px}
 </style>
 </head>
 <body>
 <main>
   <div class="brand"><span>NES</span> BLOCKCHAIN</div>
-  <h1>เข้าสู่ระบบ</h1>
-  <p class="muted">หน้าทดสอบการเชื่อมต่อบัญชี NES Blockchain</p>
-  <div class="notice"><strong>เว็บไซต์ทดสอบ:</strong> ระบบยืนยันตัวตนฝั่งเซิร์ฟเวอร์ยังไม่เชื่อมต่อ การเชื่อม Wallet ในหน้านี้เป็นเพียงการตรวจพบและเชื่อมต่อกระเป๋า ไม่ถือว่าเข้าสู่ระบบสำเร็จ</div>
-  <section class="providers" aria-label="วิธีเข้าสู่ระบบ">
-    <button class="provider" type="button" disabled>
-      <span>ORCID<small>รอเชื่อมต่อ OAuth และตรวจสอบ callback</small></span><strong>ยังไม่พร้อม</strong>
-    </button>
-    <button class="provider wallet" id="walletButton" type="button">
-      <span>NBlock Wallet / EVM<small>เชื่อมต่อผู้ให้บริการ Wallet ในเบราว์เซอร์</small></span><strong>เชื่อม Wallet</strong>
-    </button>
-    <button class="provider" type="button" disabled>
-      <span>Solana / Bitcoin<small>รอเพิ่ม adapter และตรวจสอบลายเซ็นฝั่ง Server</small></span><strong>ยังไม่พร้อม</strong>
-    </button>
-  </section>
-  <div id="status" class="status" role="status" aria-live="polite">ยังไม่ได้เชื่อมต่อ Wallet</div>
+  <h1>เชื่อมต่อด้วย ORCID</h1>
+  <p class="muted">ใช้ ORCID iD เพื่อยืนยันตัวตนและเข้าสู่ระบบ NES Blockchain</p>
+  <div class="notice"><strong>เว็บไซต์ทดสอบ:</strong> การเชื่อมต่อจะดำเนินการผ่าน NES Authentication ที่ auth.nesblockchain.com และ ORCID โดยตรง ขณะนี้เว็บไซต์ยังไม่เปิดให้บริการสาธารณะ</div>
+  <a class="orcid" href="https://auth.nesblockchain.com/" rel="noopener">
+    <img src="https://orcid.org/assets/vectors/orcid.logo.icon.svg" alt="">
+    <span>Connect with ORCID</span>
+  </a>
+  <p class="muted">เมื่อกดปุ่ม ระบบจะส่งต่อไปยัง ORCID เพื่อเข้าสู่ระบบและอนุญาตการเชื่อมต่อ จากนั้นจะกลับมายัง NES Authentication</p>
   <a class="back" href="/">← กลับหน้าเว็บไซต์</a>
-  <p class="foot">Gravatar ใช้สำหรับแสดงรูปโปรไฟล์ ไม่ใช่ผู้ให้บริการยืนยันตัวตน และเว็บไซต์จะไม่ขอหรือจัดเก็บ Seed Phrase / Private Key</p>
+  <p class="foot">NES ใช้ ORCID สำหรับยืนยัน ORCID iD เท่านั้น ไม่ขอรหัสผ่าน ORCID และไม่ขอ Seed Phrase หรือ Private Key ของ Wallet</p>
 </main>
-<script>
-const button=document.getElementById("walletButton");
-const status=document.getElementById("status");
-button.addEventListener("click",async()=>{
-  if(!window.ethereum){status.textContent="ไม่พบ Wallet Provider กรุณาติดตั้งหรือเปิดใช้งาน Wallet ที่รองรับ EVM";return;}
-  button.disabled=true;
-  try{
-    const accounts=await window.ethereum.request({method:"eth_requestAccounts"});
-    if(!accounts||!accounts.length){status.textContent="Wallet ไม่ได้ส่งบัญชีกลับมา";return;}
-    const chain=await window.ethereum.request({method:"eth_chainId"});
-    status.textContent="เชื่อมต่อ Wallet แล้ว: "+accounts[0]+" | Chain ID: "+chain+". ยังไม่ได้เข้าสู่ระบบ เพราะต้องตรวจสอบ nonce และลายเซ็นที่ NES Authentication Server ก่อน";
-  }catch(error){
-    status.textContent=error&&error.code===4001?"ผู้ใช้ยกเลิกคำขอเชื่อมต่อ Wallet":"เชื่อมต่อ Wallet ไม่สำเร็จ: "+(error.message||"Unknown error");
-  }finally{button.disabled=false;}
-});
-</script>
 </body>
 </html>
