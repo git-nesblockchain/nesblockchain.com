@@ -7,5 +7,16 @@
   "buynet": {
     "visible": true,
     "description": "ผู้ใช้ค้นหาและซื้อบริการเครือข่ายจากสมาชิก"
+  },
+  "hub": {
+    "visible": true,
+    "description": "ศูนย์กลางเชื่อมโยงผู้ให้บริการเครือข่ายกับสมาชิก SellNet และ BuyNet",
+    "providers": [
+      {
+        "id": "space",
+        "name": "Space",
+        "website": "https://spacerouter.org/"
+      }
+    ]
   }
 }

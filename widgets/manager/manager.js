@@ -4,10 +4,10 @@ const api=window.NESDeNetWidgets;
 if(!api)return;
 const baseline=await api.ready;
 const $=id=>document.getElementById(id);
-const fields=["profile","sellnet","buynet","sellnet-description","buynet-description"];
+const fields=["profile","sellnet","buynet","sellnet-description","buynet-description","hub","hub-description"];
 const status=t=>$("status").textContent=t;
-function load(c){$("profile").checked=c.profile;for(const k of ["sellnet","buynet"]){$(k).checked=c[k].visible;$(k+"-description").value=c[k].description;}api.preview(c);}
-function draft(){return {profile:$("profile").checked,sellnet:{visible:$("sellnet").checked,description:$("sellnet-description").value},buynet:{visible:$("buynet").checked,description:$("buynet-description").value}};}
+function load(c){$("profile").checked=c.profile;for(const k of ["sellnet","buynet","hub"]){$(k).checked=c[k].visible;$(k+"-description").value=c[k].description;}$("hub-providers").textContent="ผู้ให้บริการ: "+(c.hub.providers.map(p=>p.name).join(", ")||"ยังไม่มี");api.preview(c);}
+function draft(){return {profile:$("profile").checked,sellnet:{visible:$("sellnet").checked,description:$("sellnet-description").value},buynet:{visible:$("buynet").checked,description:$("buynet-description").value},hub:{visible:$("hub").checked,description:$("hub-description").value,providers:baseline.hub.providers}};}
 function json(){return JSON.stringify(draft(),null,2)+"\n";}
 load(baseline);
 for(const id of fields)$(id).addEventListener("input",()=>{api.preview(draft());status("ปรับตัวอย่างแล้ว — ยังไม่ได้เผยแพร่");});

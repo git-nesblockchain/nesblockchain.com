@@ -8,3 +8,7 @@ DeNet เป็นหมวดใน `widgets/denet/` โดยใช้ `header
 - `widgets/manager/` เป็นหน้าแก้ไขและตัวอย่าง config; การเผยแพร่ต้องยืนยันสิทธิ์ผ่าน GitHub และ commit config.json
 - ไม่เก็บ token, private key หรือข้อมูลสมาชิกใน config; ไม่เผยแพร่ระบบ Backend
 - ต้องติดตั้ง Cloudflare Access ก่อนนำหน้า Manager ขึ้นโดเมนผู้ดูแลระบบ `widgets.nesblockchain.com`.
+
+## DeNet Hub
+
+`/DeNet/hub/` เป็นทะเบียนผู้ให้บริการ โดยเริ่มจาก Space (SpaceRouter) เพียงรายเดียว ข้อมูลสาธารณะมีชื่อและเว็บไซต์เท่านั้น ไม่แสดงโหนดภายใน, API, คีย์ หรือข้อมูลบัญชี และไม่อ้างการเชื่อมต่อจนกว่าจะมีการทดสอบจริง จัดการการแสดงผลและคำอธิบายจาก Widget Manager; รายชื่อผู้ให้บริการเก็บใน `hub.providers` ของ config.json.
