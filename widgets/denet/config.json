@@ -1,8 +1,8 @@
 {
   "profile": true,
-  "sellnet": {
+  "proxy": {
     "visible": true,
-    "description": "ผู้ให้บริการแบ่งปันแบนด์วิดท์และทรัพยากรเครือข่ายเพื่อสร้างรายได้"
+    "description": "แบ่งปัน Proxy ผ่านผู้ให้บริการเครือข่ายที่เลือก"
   },
   "buynet": {
     "visible": true,
@@ -10,7 +10,7 @@
   },
   "hub": {
     "visible": true,
-    "description": "ศูนย์กลางเชื่อมโยงผู้ให้บริการเครือข่ายกับสมาชิก SellNet และ BuyNet",
+    "description": "ศูนย์กลางเลือกผู้ให้บริการเครือข่ายสำหรับการแชร์ Proxy และ BuyNet",
     "providers": [
       {
         "id": "space",
