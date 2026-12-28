@@ -2,7 +2,7 @@
   "profile": true,
   "proxy": {
     "visible": true,
-    "description": "บริการเครือข่ายแบบกระจายศูนย์สำหรับสมาชิก NESBLOCKCHAIN",
+    "description": "ใช้บริการ Proxy ตามจริง ไม่มีแพ็กเกจรายเดือน กำหนดวงเงินสูงสุดเป็นดอลลาร์สหรัฐ (USD)",
     "providers": [
       {
         "id": "space",

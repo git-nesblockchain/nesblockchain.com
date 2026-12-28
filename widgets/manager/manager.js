@@ -6,7 +6,7 @@ const baseline=await api.ready;
 const $=id=>document.getElementById(id);
 const fields=["profile","proxy","proxy-description"];
 const status=t=>$("status").textContent=t;
-function load(c){$("profile").checked=c.profile;for(const k of ["proxy"]){$(k).checked=c[k].visible;$(k+"-description").value=c[k].description;}$("proxy-billing").textContent="แสดงการ์ดประชาสัมพันธ์บริการ · ไม่มีแบบฟอร์มวงเงินสาธารณะ";api.preview(c);}
+function load(c){$("profile").checked=c.profile;for(const k of ["proxy"]){$(k).checked=c[k].visible;$(k+"-description").value=c[k].description;}$("proxy-billing").textContent="จ่ายตามจริง · สมาชิกกำหนดวงเงิน USD · ไม่เติมเงินอัตโนมัติ (ตัวอย่าง)";api.preview(c);}
 function draft(){return {profile:$("profile").checked,proxy:{visible:$("proxy").checked,description:$("proxy-description").value,providers:baseline.proxy.providers,billing:baseline.proxy.billing}};}
 function json(){return JSON.stringify(draft(),null,2)+"\n";}
 load(baseline);

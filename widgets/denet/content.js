@@ -1,43 +1,36 @@
 (()=>{"use strict";
-const fallback={"profile":true,"proxy":{"visible":true,"description":"บริการเครือข่ายแบบกระจายศูนย์สำหรับสมาชิก NESBLOCKCHAIN","providers":[{"id":"space","name":"Space","website":"https://spacerouter.org/"}],"billing":{"mode":"pay-as-you-go","sampleSpacePerGB":1,"rateConfirmed":false,"alertPercent":[50,80,100],"autoTopUp":false,"currency":"USD","sampleUSDPerSpace":0.00285,"referenceTHBPerUSD":34.03,"defaultBudgetUSD":2.94}}};
+const fallback={"profile":true,"proxy":{"visible":true,"description":"ใช้บริการ Proxy ตามจริง ไม่มีแพ็กเกจรายเดือน กำหนดวงเงินสูงสุดเป็นดอลลาร์สหรัฐ (USD)","providers":[{"id":"space","name":"Space","website":"https://spacerouter.org/"}],"billing":{"mode":"pay-as-you-go","sampleSpacePerGB":1,"rateConfirmed":false,"alertPercent":[50,80,100],"autoTopUp":false,"currency":"USD","sampleUSDPerSpace":0.00285,"referenceTHBPerUSD":34.03,"defaultBudgetUSD":2.94}}};
 const get=()=>window.NESDeNetWidgets?.get()||fallback;
-class DeNetBrochures extends HTMLElement{
+  const styles=`<style>:host{display:block;font:inherit;color:inherit}*{box-sizing:border-box}h1{font-size:clamp(2.5rem,8vw,5rem);line-height:1.05;margin:12px 0}h2{font-size:1.6rem;margin:28px 0 10px}p{color:var(--muted,#a9bdd3);line-height:1.65}.tag{font-size:.8rem;font-weight:700;color:var(--accent,#6be0c7);letter-spacing:.1em}.note,.card{background:var(--panel,#0e1d31);border:1px solid var(--line,#203854);padding:20px;border-radius:14px}.note{margin:24px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}.card h3{font-size:1.36rem;margin:0}.button{display:inline-block;background:var(--accent,#6be0c7);color:#062b26;padding:10px 16px;border-radius:9px;font-weight:700;text-decoration:none}a{color:var(--accent,#6be0c7)}a:focus-visible{outline:2px solid currentColor;outline-offset:4px}.hub-details{display:inline-block;margin-top:12px;font-size:.88em;text-underline-offset:3px}[hidden]{display:none!important}</style>`;
+
+const key="nes-denet-monthly-budget-usd",legacyKey="nes-denet-monthly-budget-thb";
+const fmt=n=>n.toLocaleString("th-TH",{minimumFractionDigits:2,maximumFractionDigits:2});
+const valid=n=>Number.isFinite(n)&&n>=0.01&&n<=30000&&Math.abs(n*100-Math.round(n*100))<0.00001;
+class DeNetProxyShare extends HTMLElement{
 connectedCallback(){
-if(this.shadowRoot)return;
-const root=this.attachShadow({mode:"open"});
-root.innerHTML=`<style>
-:host{display:block;margin:32px 0;font:inherit;color:inherit}*{box-sizing:border-box}[hidden]{display:none!important}
-h2{font-size:1.3rem;line-height:1.4;margin:0 0 14px;font-weight:650}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-article{display:flex;flex-direction:column;min-height:275px;padding:24px;border:1px solid #37516a;border-radius:16px;background:#11243c;overflow:hidden}
-article.proxy{background:linear-gradient(155deg,#173d50 0%,#11243c 72%)}
-article.node{background:linear-gradient(155deg,#263653 0%,#11243c 72%)}
-article.price{background:linear-gradient(155deg,#193e3a 0%,#11243c 72%)}
-.kicker{color:#a9e8dc;font-size:.77rem;letter-spacing:.06em;font-weight:650}
-h3{font-size:clamp(1.35rem,2.5vw,1.85rem);line-height:1.22;font-weight:700;margin:14px 0 8px;color:#edf6ff}
-p{color:#c2d4e5;line-height:1.65;margin:0 0 20px;font-size:.95rem}
-a{color:#6be0c7;text-decoration:none;font-weight:650;font-size:.9rem;align-self:flex-start;margin-top:auto;padding:8px 0;border-bottom:1px solid #6be0c7}
-a:focus-visible{outline:2px solid #edf6ff;outline-offset:4px}
-.status{color:#a9bdd3;font-size:.84rem;margin:14px 0 0}
-@media(max-width:790px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:540px){.grid{grid-template-columns:1fr}article{min-height:220px;padding:20px}}
-</style><section id="brochures" aria-labelledby="brochures-title"><h2 id="brochures-title">บริการแนะนำ</h2><div class="grid">
-<article class="proxy"><span class="kicker">SpaceRouter Proxy</span><h3>เชื่อมต่อเครือข่าย<br>แบบกระจายศูนย์</h3><p>บริการ Proxy สำหรับการเชื่อมต่อผ่านเครือข่ายของผู้ให้บริการ SpaceRouter</p><a href="https://spacerouter.org/proxy" target="_blank" rel="noopener noreferrer">ดูรายละเอียดบริการ</a></article>
-<article class="node"><span class="kicker">SpaceRouter Home Node</span><h3>แบ่งปันทรัพยากร<br>เครือข่าย</h3><p>เรียนรู้การเข้าร่วมเป็นผู้ให้บริการเครือข่ายผ่าน Home Node ตามเงื่อนไขของ SpaceRouter</p><a href="https://spacerouter.org/node" target="_blank" rel="noopener noreferrer">ดูเงื่อนไขการเข้าร่วม</a></article>
-<article class="price"><span class="kicker">nes DeNet · Pay as you go</span><h3>ใช้เท่าไร<br>จ่ายเท่านั้น</h3><p>แนวทางบริการของ nes DeNet จ่ายตามการใช้งานจริง ไม่มีแพ็กเกจรายเดือน โดยกำหนดวงเงินก่อนใช้งาน</p><a href="https://docs.spacecoin.org/spacerouter-proxy/service-user-guide/pay-with-space-v1.5" target="_blank" rel="noopener noreferrer">ข้อมูลการคิดค่าบริการของ Space</a></article>
-</div><p class="status">nes DeNet ยังไม่เปิดให้ชำระเงินหรือเชื่อม Agent · ราคาจริงและโปรโมชั่นจะแจ้งเมื่อได้รับการยืนยัน</p></section>`;
-this.refresh=()=>{root.querySelector("#brochures").hidden=!get().proxy.visible;};
-document.addEventListener("denet-config",this.refresh);this.refresh();
+if(this.shadowRoot)return;const root=this.attachShadow({mode:"open"});
+root.innerHTML=`<style>:host{display:block;margin:24px 0;font:14px/1.5 "Segoe UI",system-ui,sans-serif;color:var(--text,#edf6ff)}*{box-sizing:border-box}.panel{padding:18px;background:var(--panel,#0e1d31);border:1px solid var(--line,#203854);border-radius:14px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}h2{font-size:20px;margin:0;font-weight:600}p{color:var(--muted,#a9bdd3);margin:8px 0}.pill{font-size:12px;padding:4px 9px;border:1px solid #50718c;border-radius:999px;color:#c9d8e6}.suggestions{margin-top:18px}.suggestions h3{font-size:15px;font-weight:600;margin:0 0 4px}.offer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}.offer-grid button{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;margin:0;padding:14px 12px;min-width:0;background:#10243b;color:inherit;border:1px solid #50718c;min-height:116px}.offer-grid button:hover{border-color:#6be0c7}.offer-grid button[aria-pressed="true"]{border:2px solid #6be0c7;padding:13px 11px;background:#133744}.offer-grid button strong{font-size:22px;line-height:1.15;color:#edf6ff}.offer-grid button small{font-size:12px;font-weight:400;color:#a9bdd3}.offer-grid button .offer-data{font-size:13px;color:#6be0c7}.offer-label{font-size:13px;font-weight:600}@media(max-width:520px){.offer-grid{grid-template-columns:1fr}.offer-grid button{min-height:0;display:grid;grid-template-columns:1fr auto;align-items:center}.offer-grid button strong{grid-column:2;grid-row:1/3}.offer-grid button small{grid-column:1/-1}}.budget{display:block;font-weight:600;margin-top:18px}.entry{display:flex;align-items:center;gap:10px;margin-top:6px;background:#10243b;border:1px solid #50718c;border-radius:9px;padding:8px 12px}input{width:100%;min-width:0;background:transparent;color:inherit;border:0;font:600 28px/1.4 "Segoe UI",sans-serif;color-scheme:dark}input:focus-visible{outline:2px solid #6be0c7;outline-offset:3px}.entry span{font-size:18px;color:#a9bdd3}.summary{margin-top:16px;border-top:1px solid #324861;padding-top:8px}.summary .row{padding:8px 0;align-items:baseline}.summary strong{font-weight:650;text-align:right}.caption{font-size:12px;line-height:1.5}button{background:#6be0c7;border:1px solid #6be0c7;color:#062b26;border-radius:8px;padding:9px 15px;font:600 14px/20px "Segoe UI",sans-serif;cursor:pointer;margin-top:12px}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,a:focus-visible{outline:2px solid #edf6ff;outline-offset:3px}a{color:var(--accent,#6be0c7);text-underline-offset:3px}[hidden]{display:none!important}</style><section class="panel" aria-label="nes DeNet"><div class="row"><h2>nes DeNet</h2><span class="pill">ยังไม่เชื่อม Agent</span></div><p id="description"></p><section class="suggestions" aria-labelledby="offers-title"><h3 id="offers-title">วงเงินแนะนำ</h3><p class="caption">เลือกเพื่อกรอกวงเงิน ไม่ใช่แพ็กเกจหรือยอดที่ต้องชำระล่วงหน้า</p><div class="offer-grid"><button id="offer-147" type="button" aria-pressed="false"><span class="offer-label">เริ่มต้น</span><strong>$1.47</strong><span class="offer-data" id="data-147"></span><small>ทดลองใช้งานทั่วไป</small></button><button id="offer-294" type="button" aria-pressed="false"><span class="offer-label">ใช้งานประจำวัน</span><strong>$2.94</strong><span class="offer-data" id="data-294"></span><small>วงเงินแนะนำเริ่มต้น</small></button><button id="offer-1469" type="button" aria-pressed="false"><span class="offer-label">ใช้งานมาก</span><strong>$14.69</strong><span class="offer-data" id="data-1469"></span><small>เผื่อการใช้ข้อมูลปริมาณมาก</small></button></div><p class="caption">โปรโมชั่น SpaceRouter: ยังไม่พบโปรโมชั่นที่ยืนยันได้ในปัจจุบัน ตัวเลขข้อมูลทุกการ์ดเป็นการจำลองราคาเท่านั้น</p></section><label class="budget" for="budget">กำหนดวงเงินสูงสุดต่อเดือน (USD)</label><div class="entry"><span>$</span><input id="budget" type="number" min="0.01" max="30000" step="0.01" inputmode="decimal" aria-describedby="estimate-note"></div><div class="summary"><div class="row"><span>เทียบเงินบาทโดยประมาณ</span><strong id="thb">—</strong></div><div class="row"><span>ปริมาณข้อมูลโดยประมาณ</span><strong id="data">—</strong></div><div class="row"><span>ยอดใช้จริง</span><strong>ยังไม่มีข้อมูล</strong></div><div class="row"><span>วงเงินคงเหลือจริง</span><strong>ยังไม่เชื่อมระบบ</strong></div><p id="estimate-note" class="caption">อัตราจำลอง 1 SPACE/GB × $0.00285/SPACE · $1 ≈ ฿34.03 (อ้างอิง 28 ธ.ค. 2569) ไม่ใช่ราคาจริง ไม่รวมค่าธรรมเนียม</p></div><button id="save" type="button">บันทึกวงเงิน</button><p id="status" class="caption" role="status" aria-live="polite"></p><p class="caption">นโยบายเมื่อเปิดระบบจริง: แจ้งเตือนที่ 50%, 80%, 100% และหยุดเมื่อครบวงเงิน ไม่เติมเงินอัตโนมัติ</p><p class="caption">ขณะนี้บันทึกบนอุปกรณ์นี้เท่านั้น ยังไม่มีการคิดเงิน วัดทราฟฟิก หรือบังคับวงเงินจริง</p><a href="https://docs.spacecoin.org/spacerouter-proxy/service-user-guide/pay-with-space-v1.5" target="_blank" rel="noopener noreferrer">ข้อมูลค่าบริการ SpaceRouter</a></section>`;
+const q=s=>root.querySelector(s),input=q("#budget"),save=q("#save"),status=q("#status");
+let saved=null;try{const raw=localStorage.getItem(key);if(raw!==null&&valid(Number(raw)))saved=Number(raw);else if(raw===null){const legacy=localStorage.getItem(legacyKey);if(legacy!==null&&Number.isFinite(Number(legacy))&&Number(legacy)>=1){const converted=Math.round(Number(legacy)/get().proxy.billing.referenceTHBPerUSD*100)/100;if(valid(converted))saved=converted;}}}catch{}
+input.value=String(saved??get().proxy.billing.defaultBudgetUSD);
+const offers=[147,294,1469],formatData=gb=>gb>=1000?fmt(gb/1000)+" TB":fmt(gb)+" GB";
+const render=()=>{const c=get().proxy,n=Number(input.value),ok=input.value!==""&&valid(n),r=c.billing.sampleSpacePerGB*c.billing.sampleUSDPerSpace;q(".panel").hidden=!c.visible;q("#description").textContent=c.description;save.disabled=!ok||!c.visible;const gb=ok?n/r:0;q("#data").textContent=ok?formatData(gb):"—";q("#thb").textContent=ok?"฿"+fmt(n*c.billing.referenceTHBPerUSD):"—";for(const amount of offers){q("#data-"+amount).textContent="≈ "+formatData(amount/100/r);q("#offer-"+amount).setAttribute("aria-pressed",String(ok&&n===amount/100));q("#offer-"+amount).disabled=!c.visible;}};
+for(const amount of offers)q("#offer-"+amount).addEventListener("click",()=>{if(!get().proxy.visible)return;input.value=String(amount/100);status.textContent="เลือกวงเงิน $"+fmt(amount/100)+" USD — กดบันทึกวงเงินเพื่อยืนยัน";render();});
+input.addEventListener("input",()=>{status.textContent="";render()});
+save.addEventListener("click",()=>{const n=Number(input.value);if(!get().proxy.visible||!valid(n)||!input.value)return;try{localStorage.setItem(key,String(n));saved=n;status.textContent="บันทึกวงเงิน $"+fmt(n)+" USD บนอุปกรณ์นี้แล้ว — ยังไม่เปิดบริการ"}catch{status.textContent="บันทึกไม่ได้ในเบราว์เซอร์นี้ ไม่มีการเปลี่ยนแปลงวงเงินจริง"}render()});
+if(saved!==null)status.textContent="วงเงินเดิมประมาณ $"+fmt(saved)+" USD — ยังไม่เปิดบริการ";
+this.refresh=render;document.addEventListener("denet-config",this.refresh);render();
 }
 disconnectedCallback(){document.removeEventListener("denet-config",this.refresh)}
 }
-class DeNetHome extends HTMLElement{
-connectedCallback(){if(this.shadowRoot)return;const root=this.attachShadow({mode:"open"});
-root.innerHTML=`<style>:host{display:block;font:inherit;color:inherit}h1{font-size:clamp(2.5rem,8vw,5rem);line-height:1.05;margin:12px 0}h2{font-size:1.6rem;margin:28px 0 10px}p{color:var(--muted,#a9bdd3);line-height:1.65}.tag{font-size:.8rem;font-weight:700;color:var(--accent,#6be0c7);letter-spacing:.1em}</style><section><span class="tag">DECENTRALIZED INTERNET NETWORK</span><h1>DeNet</h1><h2>ศูนย์บริการอินเทอร์เน็ต</h2><p id="intro"></p></section><denet-brochures></denet-brochures>`;
-this.refresh=()=>{root.querySelector("#intro").textContent=get().proxy.description};document.addEventListener("denet-config",this.refresh);this.refresh();
-}
-disconnectedCallback(){document.removeEventListener("denet-config",this.refresh)}
-}
-if(!customElements.get("denet-brochures"))customElements.define("denet-brochures",DeNetBrochures);
+  class DeNetHome extends HTMLElement {
+    connectedCallback(){
+      if(this.shadowRoot)return;
+      const root=this.attachShadow({mode:"open"});
+      root.innerHTML=styles+`<section><span class="tag">DECENTRALIZED INTERNET NETWORK</span><h1>DeNet</h1><h2>ศูนย์บริการอินเทอร์เน็ต</h2><p>เครือข่ายอินเทอร์เน็ตแบบกระจายศูนย์ของ NESBLOCKCHAIN เพื่อให้สมาชิกสามารถแบ่งปันทรัพยากรเครือข่ายร่วมกัน</p></section><denet-proxy-share></denet-proxy-share>`;
+    }
+  }
+
+if(!customElements.get("denet-proxy-share"))customElements.define("denet-proxy-share",DeNetProxyShare);
 if(!customElements.get("denet-home"))customElements.define("denet-home",DeNetHome);
 })();
