@@ -2,15 +2,7 @@
   "profile": true,
   "proxy": {
     "visible": true,
-    "description": "แบ่งปัน Proxy ผ่านผู้ให้บริการเครือข่ายที่เลือก"
-  },
-  "buynet": {
-    "visible": true,
-    "description": "ผู้ใช้ค้นหาและซื้อบริการเครือข่ายจากสมาชิก"
-  },
-  "hub": {
-    "visible": true,
-    "description": "ศูนย์กลางเลือกผู้ให้บริการเครือข่ายสำหรับการแชร์ Proxy และ BuyNet",
+    "description": "แบ่งปัน Proxy ผ่านผู้ให้บริการเครือข่ายที่เลือก",
     "providers": [
       {
         "id": "space",
