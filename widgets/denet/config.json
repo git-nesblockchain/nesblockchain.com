@@ -2,12 +2,23 @@
   "profile": true,
   "proxy": {
     "visible": true,
-    "description": "แบ่งปัน Proxy ผ่านผู้ให้บริการเครือข่ายที่เลือก",
+    "description": "เลือก Package สำหรับแชร์ Proxy ผ่านเครือข่าย DeNet",
     "providers": [
       {
         "id": "space",
         "name": "Space",
         "website": "https://spacerouter.org/"
+      }
+    ],
+    "packages": [
+      {
+        "id": "nes-denet-space",
+        "name": "nes DeNet",
+        "providerId": "space",
+        "description": "แบ่งปันทรัพยากรเครือข่ายผ่าน SpaceRouter Home Node เมื่อเชื่อม Agent ที่ได้รับอนุญาตแล้ว",
+        "promotion": "ยังไม่พบโปรโมชั่นที่ยืนยันได้ในปัจจุบัน",
+        "price": "ยังไม่กำหนดราคาแพ็กเกจ nes DeNet",
+        "terms": "SpaceRouter ระบุ Stake ขั้นต่ำ 1 SPACE สำหรับ Home Node (ไม่ใช่ค่าบริการ) และ APR 10% ต่อปีตามเงื่อนไขโครงการ Staking ขณะเปิดโครงการ ไม่รับประกันผลตอบแทน ส่วนบริการ Proxy คิดค่าบริการตามการใช้งาน ไม่มีราคาคงที่ที่ยืนยันได้จากเอกสารที่ตรวจสอบ"
       }
     ]
   }
