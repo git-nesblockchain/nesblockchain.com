@@ -13,3 +13,5 @@
 - Widget Manager ใช้ดูตัวอย่าง อัปเดต config ผ่าน GitHub เท่านั้น
 
 อ้างอิง https://docs.spacecoin.org/spacerouter-proxy/service-user-guide/pay-with-space-v1.5
+
+การ์ดแนะนำวงเงิน 50 / 100 / 500 บาทเป็นตัวเลือกกรอกวงเงิน ไม่ใช่แพ็กเกจ ส่วนลด หรือการสมัคร ต้องกดบันทึกวงเงินแยกต่างหาก และไม่มีโปรโมชั่น Space ที่ยืนยันได้ในขณะนี้
