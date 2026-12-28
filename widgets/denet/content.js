@@ -1,59 +1,26 @@
-(() => {
-  "use strict";
-  const fallback={"profile":true,"proxy":{"visible":true,"description":"เลือก Package สำหรับแชร์ Proxy ผ่านเครือข่าย DeNet","providers":[{"id":"space","name":"Space","website":"https://spacerouter.org/"}],"packages":[{"id":"nes-denet-space","name":"nes DeNet","providerId":"space","description":"แบ่งปันทรัพยากรเครือข่ายผ่าน SpaceRouter Home Node เมื่อเชื่อม Agent ที่ได้รับอนุญาตแล้ว","promotion":"ยังไม่พบโปรโมชั่นที่ยืนยันได้ในปัจจุบัน","price":"ยังไม่กำหนดราคาแพ็กเกจ nes DeNet","terms":"SpaceRouter ระบุ Stake ขั้นต่ำ 1 SPACE สำหรับ Home Node (ไม่ใช่ค่าบริการ) และ APR 10% ต่อปีตามเงื่อนไขโครงการ Staking ขณะเปิดโครงการ ไม่รับประกันผลตอบแทน ส่วนบริการ Proxy คิดค่าบริการตามการใช้งาน ไม่มีราคาคงที่ที่ยืนยันได้จากเอกสารที่ตรวจสอบ"}]}};
-  const get=()=>window.NESDeNetWidgets?.get()||fallback;
+(()=>{"use strict";
+const fallback={"profile":true,"proxy":{"visible":true,"description":"ใช้บริการ Proxy ตามจริง ไม่มีแพ็กเกจรายเดือน กำหนดวงเงินสูงสุดได้เอง","providers":[{"id":"space","name":"Space","website":"https://spacerouter.org/"}],"billing":{"mode":"pay-as-you-go","sampleSpacePerGB":1,"sampleTHBPerSpace":0.097,"rateConfirmed":false,"defaultBudgetTHB":100,"alertPercent":[50,80,100],"autoTopUp":false}}};
+const get=()=>window.NESDeNetWidgets?.get()||fallback;
   const styles=`<style>:host{display:block;font:inherit;color:inherit}*{box-sizing:border-box}h1{font-size:clamp(2.5rem,8vw,5rem);line-height:1.05;margin:12px 0}h2{font-size:1.6rem;margin:28px 0 10px}p{color:var(--muted,#a9bdd3);line-height:1.65}.tag{font-size:.8rem;font-weight:700;color:var(--accent,#6be0c7);letter-spacing:.1em}.note,.card{background:var(--panel,#0e1d31);border:1px solid var(--line,#203854);padding:20px;border-radius:14px}.note{margin:24px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}.card h3{font-size:1.36rem;margin:0}.button{display:inline-block;background:var(--accent,#6be0c7);color:#062b26;padding:10px 16px;border-radius:9px;font-weight:700;text-decoration:none}a{color:var(--accent,#6be0c7)}a:focus-visible{outline:2px solid currentColor;outline-offset:4px}.hub-details{display:inline-block;margin-top:12px;font-size:.88em;text-underline-offset:3px}[hidden]{display:none!important}</style>`;
-  const selectionKey="nes-denet-package";
-  let selected="";
-  try{selected=localStorage.getItem(selectionKey)||"";}catch{}
-  const getSelected=()=>get().proxy.packages.find(provider=>provider.id===selected)||null;
-  const selectPackage=id=>{
-    selected=get().proxy.packages.some(provider=>provider.id===id)?id:"";
-    try{if(selected)localStorage.setItem(selectionKey,selected);else localStorage.removeItem(selectionKey);}catch{}
-    document.dispatchEvent(new CustomEvent("denet-package-change"));
-  };
-  class DeNetPackagePicker extends HTMLElement {
-    connectedCallback(){
-      if(this.shadowRoot)return;
-      const root=this.attachShadow({mode:"open"});
-      root.innerHTML=`<style>:host{display:block;margin-top:14px;color:inherit;font:inherit}label{display:block;font-weight:650;margin-bottom:7px;font-size:.9em}select{box-sizing:border-box;width:100%;padding:11px 38px 11px 12px;border:1px solid #50718c;border-radius:9px;background:#10243b;color:#edf6ff;font:inherit;cursor:pointer;color-scheme:dark}select:disabled{opacity:.6;cursor:default}select:focus-visible,a:focus-visible{outline:2px solid #6be0c7;outline-offset:3px}p{font-size:.84em;line-height:1.45;color:#a9bdd3;margin:10px 0}a{display:inline-block;color:var(--accent,#6be0c7);font-size:.88em;text-underline-offset:3px}dl{margin:14px 0 10px;padding:12px;border:1px solid #50718c;border-radius:9px}dt{font-weight:650;font-size:.9em;margin-top:10px}dt:first-child{margin-top:0}dd{margin:3px 0 0;color:var(--muted,#a9bdd3);font-size:.92em;line-height:1.55;overflow-wrap:anywhere}[hidden]{display:none!important}</style><label for="package">เลือก Package</label><select id="package"><option value="">เลือก Package</option></select><p id="state" role="status" aria-live="polite">ยังไม่ได้เลือก Package</p><div id="details" hidden><dl><dt>รายละเอียด</dt><dd id="package-description"></dd><dt>โปรโมชั่น</dt><dd id="package-promotion"></dd><dt>ราคา nes DeNet</dt><dd id="package-price"></dd><dt>เงื่อนไข Space</dt><dd id="package-terms"></dd></dl><a href="https://spacerouter.org/node" target="_blank" rel="noopener noreferrer">ข้อมูล Home Node</a> · <a href="https://spacerouter.org/proxy" target="_blank" rel="noopener noreferrer">ราคาบริการ Proxy</a></div>`;
-      const select=root.querySelector("select"),state=root.querySelector("#state");
-      this.refresh=()=>{
-        const c=get().proxy;const current=getSelected();
-        const empty=document.createElement("option");empty.value="";empty.textContent="— เลือก Package —";
-        const options=c.packages.map(provider=>{const option=document.createElement("option");option.value=provider.id;option.textContent=provider.name;return option;});
-        select.replaceChildren(empty,...options);
-        select.disabled=!c.visible||!options.length;
-        select.value=current?.id||"";
-        root.querySelector('#details').hidden=!c.visible||!current;
-        for(const k of ['description','promotion','price','terms'])root.querySelector('#package-'+k).textContent=current?.[k]||'ยังไม่มีข้อมูล';
-        state.textContent=!c.visible?"บริการนี้ถูกปิดการแสดงชั่วคราว":!options.length?"ยังไม่มี Package":current?"เลือก "+current.name+" แล้ว · ยังไม่ได้เชื่อมต่อจริง":"ยังไม่ได้เลือก Package";
-      };
-      this.onSelect=()=>selectPackage(select.value);
-      select.addEventListener("change",this.onSelect);
-      document.addEventListener("denet-config",this.refresh);
-      document.addEventListener("denet-package-change",this.refresh);
-      this.refresh();
-    }
-    disconnectedCallback(){
-      document.removeEventListener("denet-config",this.refresh);
-      document.removeEventListener("denet-package-change",this.refresh);
-    }
-  }
-  class DeNetProxyShare extends HTMLElement {
-    connectedCallback(){
-      if(this.shadowRoot)return;
-      const root=this.attachShadow({mode:"open"});
-      root.innerHTML=`<style>:host{display:block;margin:24px 0;font:14px/20px "Segoe UI",system-ui,sans-serif;color:var(--text,#edf6ff)}*{box-sizing:border-box}.panel{padding:16px;background:var(--panel,#0e1d31);border:1px solid var(--line,#203854);border-radius:14px;max-width:100%}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h2{font-family:inherit;font-size:20px;line-height:28px;font-weight:600;margin:0}p{color:var(--muted,#a9bdd3);margin:8px 0}.pill{font-size:12px;line-height:16px;padding:4px 8px;border:1px solid #64819a;border-radius:999px;color:#c9d8e6}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}button{font:600 14px/20px "Segoe UI",system-ui,sans-serif;border:1px solid #6be0c7;background:#6be0c7;color:#062b26;border-radius:8px;padding:8px 16px;cursor:pointer}button.secondary{background:transparent;color:#edf6ff;border-color:#50718c}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible{outline:2px solid #edf6ff;outline-offset:3px}.caption{font-size:12px;line-height:16px}[hidden]{display:none!important}</style><section aria-label="nes DeNet" class="panel"><div class="row"><h2>nes DeNet</h2><span class="pill">ยังไม่เชื่อม Agent</span></div><p class="description"></p><denet-package-picker></denet-package-picker><div class="actions"><button id="prepare" type="button">เตรียมแชร์ Proxy</button><button id="cancel" type="button" class="secondary" hidden>ยกเลิก</button></div><p class="caption" id="proxy-state" role="status" aria-live="polite"></p><p class="caption">การแชร์จริงต้องเชื่อม Agent ที่ได้รับอนุญาตก่อน ไม่มีการเปิดพอร์ตหรือส่งทราฟฟิกจากหน้านี้</p></section>`;
-      const panel=root.querySelector(".panel"),prepare=root.querySelector("#prepare"),cancel=root.querySelector("#cancel"),state=root.querySelector("#proxy-state");
-      let draftPackage="";
-      this.refresh=()=>{const c=get(),provider=getSelected();if(!c.proxy.visible||provider?.id!==draftPackage)draftPackage="";panel.hidden=!c.proxy.visible;root.querySelector(".description").textContent=c.proxy.description;prepare.disabled=!c.proxy.visible||!provider||!!draftPackage;cancel.hidden=!draftPackage;state.textContent=draftPackage?"เตรียมแชร์ด้วย Package "+provider.name+" — บันทึกเป็นตัวอย่างในหน้านี้เท่านั้น ยังไม่ได้เปิด Proxy":provider?"Package ที่เลือก: "+provider.name+" · รอเชื่อม Agent":"เลือก Package เพื่อเตรียมการแชร์";};
-      prepare.addEventListener("click",()=>{const c=get(),provider=getSelected();if(c.proxy.visible&&provider){draftPackage=provider.id;this.refresh();}});
-      cancel.addEventListener("click",()=>{draftPackage="";this.refresh();});
-      document.addEventListener("denet-config",this.refresh);document.addEventListener("denet-package-change",this.refresh);this.refresh();
-    }
-    disconnectedCallback(){document.removeEventListener("denet-config",this.refresh);document.removeEventListener("denet-package-change",this.refresh);}
-  }
+
+const key="nes-denet-monthly-budget-thb";
+const fmt=n=>n.toLocaleString("th-TH",{minimumFractionDigits:2,maximumFractionDigits:2});
+const valid=n=>Number.isFinite(n)&&n>=1&&n<=1000000&&Math.abs(n*100-Math.round(n*100))<0.00001;
+class DeNetProxyShare extends HTMLElement{
+connectedCallback(){
+if(this.shadowRoot)return;const root=this.attachShadow({mode:"open"});
+root.innerHTML=`<style>:host{display:block;margin:24px 0;font:14px/1.5 "Segoe UI",system-ui,sans-serif;color:var(--text,#edf6ff)}*{box-sizing:border-box}.panel{padding:18px;background:var(--panel,#0e1d31);border:1px solid var(--line,#203854);border-radius:14px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}h2{font-size:20px;margin:0;font-weight:600}p{color:var(--muted,#a9bdd3);margin:8px 0}.pill{font-size:12px;padding:4px 9px;border:1px solid #50718c;border-radius:999px;color:#c9d8e6}.budget{display:block;font-weight:600;margin-top:18px}.entry{display:flex;align-items:center;gap:10px;margin-top:6px;background:#10243b;border:1px solid #50718c;border-radius:9px;padding:8px 12px}input{width:100%;min-width:0;background:transparent;color:inherit;border:0;font:600 28px/1.4 "Segoe UI",sans-serif;color-scheme:dark}input:focus-visible{outline:2px solid #6be0c7;outline-offset:3px}.entry span{font-size:18px;color:#a9bdd3}.summary{margin-top:16px;border-top:1px solid #324861;padding-top:8px}.summary .row{padding:8px 0;align-items:baseline}.summary strong{font-weight:650;text-align:right}.caption{font-size:12px;line-height:1.5}button{background:#6be0c7;border:1px solid #6be0c7;color:#062b26;border-radius:8px;padding:9px 15px;font:600 14px/20px "Segoe UI",sans-serif;cursor:pointer;margin-top:12px}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,a:focus-visible{outline:2px solid #edf6ff;outline-offset:3px}a{color:var(--accent,#6be0c7);text-underline-offset:3px}[hidden]{display:none!important}</style><section class="panel" aria-label="nes DeNet"><div class="row"><h2>nes DeNet</h2><span class="pill">ยังไม่เชื่อม Agent</span></div><p id="description"></p><label class="budget" for="budget">กำหนดวงเงินสูงสุดต่อเดือน (บาท)</label><div class="entry"><span>฿</span><input id="budget" type="number" min="1" max="1000000" step="0.01" inputmode="decimal" aria-describedby="estimate-note"></div><div class="summary"><div class="row"><span>ปริมาณข้อมูลโดยประมาณ</span><strong id="data">—</strong></div><div class="row"><span>ยอดใช้จริง</span><strong>ยังไม่มีข้อมูล</strong></div><div class="row"><span>วงเงินคงเหลือจริง</span><strong>ยังไม่เชื่อมระบบ</strong></div><p id="estimate-note" class="caption">อัตราจำลอง 1 SPACE/GB × 0.097 บาท/SPACE ไม่ใช่ราคาจริง ไม่รวมค่าธรรมเนียม</p></div><button id="save" type="button">บันทึกวงเงิน</button><p id="status" class="caption" role="status" aria-live="polite"></p><p class="caption">นโยบายเมื่อเปิดระบบจริง: แจ้งเตือนที่ 50%, 80%, 100% และหยุดเมื่อครบวงเงิน ไม่เติมเงินอัตโนมัติ</p><p class="caption">ขณะนี้บันทึกบนอุปกรณ์นี้เท่านั้น ยังไม่มีการคิดเงิน วัดทราฟฟิก หรือบังคับวงเงินจริง</p><a href="https://docs.spacecoin.org/spacerouter-proxy/service-user-guide/pay-with-space-v1.5" target="_blank" rel="noopener noreferrer">ข้อมูลค่าบริการ SpaceRouter</a></section>`;
+const q=s=>root.querySelector(s),input=q("#budget"),save=q("#save"),status=q("#status");
+let saved=null;try{const raw=localStorage.getItem(key);if(raw!==null&&valid(Number(raw)))saved=Number(raw)}catch{}
+input.value=String(saved??get().proxy.billing.defaultBudgetTHB);
+const render=()=>{const c=get().proxy,n=Number(input.value),ok=input.value!==""&&valid(n),r=c.billing.sampleSpacePerGB*c.billing.sampleTHBPerSpace;q(".panel").hidden=!c.visible;q("#description").textContent=c.description;save.disabled=!ok||!c.visible;const gb=ok?n/r:0;q("#data").textContent=ok?(gb>=1000?fmt(gb/1000)+" TB":fmt(gb)+" GB"):"—";};
+input.addEventListener("input",()=>{status.textContent="";render()});
+save.addEventListener("click",()=>{const n=Number(input.value);if(!get().proxy.visible||!valid(n)||!input.value)return;try{localStorage.setItem(key,String(n));saved=n;status.textContent="บันทึกวงเงิน "+fmt(n)+" บาท บนอุปกรณ์นี้แล้ว — ยังไม่เปิดบริการ"}catch{status.textContent="บันทึกไม่ได้ในเบราว์เซอร์นี้ ไม่มีการเปลี่ยนแปลงวงเงินจริง"}render()});
+if(saved!==null)status.textContent="วงเงินที่บันทึกไว้ "+fmt(saved)+" บาท — ยังไม่เปิดบริการ";
+this.refresh=render;document.addEventListener("denet-config",this.refresh);render();
+}
+disconnectedCallback(){document.removeEventListener("denet-config",this.refresh)}
+}
   class DeNetHome extends HTMLElement {
     connectedCallback(){
       if(this.shadowRoot)return;
@@ -61,7 +28,7 @@
       root.innerHTML=styles+`<section><span class="tag">DECENTRALIZED INTERNET NETWORK</span><h1>DeNet</h1><h2>ศูนย์บริการอินเทอร์เน็ต</h2><p>เครือข่ายอินเทอร์เน็ตแบบกระจายศูนย์ของ NESBLOCKCHAIN เพื่อให้สมาชิกสามารถแบ่งปันทรัพยากรเครือข่ายร่วมกัน</p></section><denet-proxy-share></denet-proxy-share>`;
     }
   }
-  if(!customElements.get("denet-package-picker"))customElements.define("denet-package-picker",DeNetPackagePicker);
-  if(!customElements.get("denet-proxy-share"))customElements.define("denet-proxy-share",DeNetProxyShare);
-  if(!customElements.get("denet-home"))customElements.define("denet-home",DeNetHome);
+
+if(!customElements.get("denet-proxy-share"))customElements.define("denet-proxy-share",DeNetProxyShare);
+if(!customElements.get("denet-home"))customElements.define("denet-home",DeNetHome);
 })();
