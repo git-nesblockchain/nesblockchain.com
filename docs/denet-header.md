@@ -1,6 +1,6 @@
 # NES Widgets / DeNet
 
-หน้า DeNet แสดง Header, Profile Widget และ Proxy Sharing Widget โดยใช้ `widgets/denet/` เป็นโมดูลกลาง
+หน้า DeNet แสดง Header, Profile Widget และ Widget nes DeNet สำหรับแชร์ Proxy โดยใช้ `widgets/denet/` เป็นโมดูลกลาง
 
 - `config.json`: มี `profile` และ `proxy` เท่านั้น รายชื่อผู้ให้บริการอยู่ที่ `proxy.providers` เริ่มต้นด้วย Space
 - ตัวเลือกผู้ให้บริการใน Proxy Sharing Widget จดจำเพียง ID ใน localStorage; ไม่มีการส่งข้อมูลไปยังผู้ให้บริการ
