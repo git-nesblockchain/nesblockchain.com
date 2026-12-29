@@ -1,0 +1,157 @@
+{
+  "project": "NES Global Identity",
+  "environment": "local-pilot",
+  "policy": {
+    "paidServices": false,
+    "publicPorts": false,
+    "identityClaims": "self_asserted_until_independently_verified",
+    "rawPrivateIdentifiers": "dedicated_private_vault_only_after_security_review",
+    "productionDeployment": false
+  },
+  "services": [
+    {
+      "id": "orcid",
+      "type": "identity-provider",
+      "url": "https://orcid.org/",
+      "status": "existing_account_indicated_not_verified",
+      "next": "Verify existing account; configure sandbox client"
+    },
+    {
+      "id": "edugain",
+      "type": "federation",
+      "url": "https://edugain.org/",
+      "contact": "idf@thairen.net.th",
+      "status": "eligibility_pending",
+      "next": "Confirm ThaiIDF participation and free service-provider access"
+    },
+    {
+      "id": "google-identity",
+      "type": "identity-provider",
+      "url": "https://developers.google.com/identity/",
+      "status": "oauth_client_not_verified",
+      "next": "Choose existing Google Cloud project; configure test OAuth client"
+    },
+    {
+      "id": "entra-id",
+      "type": "identity-provider",
+      "url": "https://entra.microsoft.com/",
+      "status": "existing_tenant_reported",
+      "next": "Verify existing app registration in intended tenant"
+    },
+    {
+      "id": "openid-foundation",
+      "type": "membership",
+      "url": "https://openid.net/",
+      "status": "paid_membership_deferred",
+      "next": "Use OIDC standard without paid membership"
+    },
+    {
+      "id": "did",
+      "type": "standard",
+      "url": "https://www.w3.org/TR/did-core/",
+      "status": "design_only",
+      "next": "Choose DID method and key custody before issuing identifiers"
+    },
+    {
+      "id": "vc",
+      "type": "standard",
+      "url": "https://www.w3.org/TR/vc-data-model-2.0/",
+      "status": "design_only",
+      "next": "Select issuer and cryptographic proof; verify before issuance"
+    },
+    {
+      "id": "nes-id",
+      "type": "internal-identity",
+      "status": "prototype_files_committed",
+      "next": "Implement authenticated profile API and separate identifier vault"
+    },
+    {
+      "id": "wikidata",
+      "type": "registry",
+      "url": "https://www.wikidata.org/",
+      "status": "existing_wikimedia_account_indicated_not_verified",
+      "next": "Use existing account; only create eligible items with independent sources"
+    },
+    {
+      "id": "isni",
+      "type": "registry",
+      "url": "https://isni.org/",
+      "status": "free_route_unconfirmed",
+      "next": "Search existing records; check authorized registration agency"
+    },
+    {
+      "id": "lei",
+      "type": "registry",
+      "url": "https://www.gleif.org/",
+      "status": "legal_entity_and_cost_pending",
+      "next": "Confirm legal entity and issuer cost; no paid order"
+    },
+    {
+      "id": "doi",
+      "type": "research-output-identifier",
+      "url": "https://zenodo.org/",
+      "status": "record_and_eligibility_pending",
+      "next": "Select publishable authorized work; no upload or publication without approval"
+    },
+    {
+      "id": "oidc",
+      "type": "standard",
+      "url": "https://openid.net/developers/how-connect-works/",
+      "status": "keycloak_pilot_config_committed",
+      "next": "Start local pilot after Docker host readiness and test discovery"
+    },
+    {
+      "id": "saml",
+      "type": "standard",
+      "url": "https://www.oasis-open.org/",
+      "status": "design_only",
+      "next": "Configure test federation metadata only when provider is authorized"
+    },
+    {
+      "id": "scim",
+      "type": "standard",
+      "url": "https://www.rfc-editor.org/info/rfc7644/",
+      "status": "design_only",
+      "next": "Implement and test provisioning endpoints; no production sync yet"
+    },
+    {
+      "id": "iana-pen",
+      "type": "registry",
+      "url": "https://www.iana.org/assignments/enterprise-numbers/",
+      "status": "request_reported_pending",
+      "next": "Verify assignment before using any PEN"
+    },
+    {
+      "id": "surf",
+      "type": "external-access",
+      "url": "https://www.surf.nl/en/about/contact-with-surf",
+      "status": "free_access_inquiry_sent",
+      "next": "Wait for provider response; no paid subscription"
+    }
+  ],
+  "profileFields": {
+    "countryCode": "ISO 3166-1 alpha-2, optional",
+    "privateOptionalIdentifiers": [
+      "national_id",
+      "driver_license",
+      "student_id",
+      "researcher_id",
+      "employee_id",
+      "company_id"
+    ],
+    "otherOptionalIdentifiers": [
+      "orcid",
+      "isni",
+      "viaf",
+      "ror",
+      "lei",
+      "wikidata",
+      "doi",
+      "did",
+      "other"
+    ],
+    "issuerCountry": "optional separate issuing country",
+    "issuer": "optional issuing organization, required for other",
+    "verification": "unverified by default"
+  }
+}
