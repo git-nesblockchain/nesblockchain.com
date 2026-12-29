@@ -22,6 +22,7 @@
           "kind": {
             "enum": [
               "national_id",
+              "driver_license",
               "student_id",
               "researcher_id",
               "employee_id",
