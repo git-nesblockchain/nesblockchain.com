@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NES profile identifier input (future private API)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "countryCode": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "identifiers": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "value"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "national_id",
+              "student_id",
+              "researcher_id",
+              "employee_id",
+              "company_id",
+              "orcid",
+              "isni",
+              "viaf",
+              "ror",
+              "lei",
+              "wikidata",
+              "doi",
+              "did",
+              "other"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "issuer": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "issuerCountry": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "other"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "issuer"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}
