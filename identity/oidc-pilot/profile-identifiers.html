@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>NES ID · รหัสประจำตัว</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#14253b;background:#f3f6fa}*{box-sizing:border-box}
+body{margin:0}main{max-width:960px;margin:auto;padding:30px 18px 60px}header{margin-bottom:24px}
+.brand{font-size:14px;font-weight:700;letter-spacing:.04em;color:#315e85}h1{font-size:30px;margin:10px 0}h2{font-size:18px;margin:0 0 14px}p{line-height:1.55}
+.notice{padding:14px;border:1px solid #c7d9e8;background:#ebf5fd;border-radius:10px;margin-bottom:20px}
+.panel{background:#fff;border:1px solid #d9e1ea;border-radius:14px;padding:20px;margin-bottom:16px}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}input,select{width:100%;font:inherit;font-size:14px;padding:11px;border:1px solid #9aaec1;border-radius:8px;background:#fff;color:#162536}
+input:focus,select:focus,button:focus-visible{outline:3px solid #79a9d7;outline-offset:2px}
+.row{display:grid;grid-template-columns:1.1fr 1.3fr 1.15fr .65fr auto;gap:12px;align-items:end;border-top:1px solid #e5ebf1;padding:15px 0}
+.row:first-child{border-top:none}.country{max-width:200px}button{font:inherit;font-weight:600;border:1px solid #b9cbdc;background:#fff;border-radius:8px;padding:10px 14px;color:#234e77;cursor:pointer}
+.primary{background:#153d68;color:white;border-color:#153d68}.remove{color:#9b3541;padding:10px}button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:10px}.muted{color:#64758a;font-size:13px}.status{margin-top:15px;white-space:pre-line}
+@media(max-width:720px){.row{grid-template-columns:1fr 1fr}.row .kind{grid-column:1/-1}.remove{justify-self:start}.panel{padding:14px}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">NESBLOCKCHAIN / NES ID</div><h1>รหัสประจำตัวและรหัสสากล</h1><p>กรอกเฉพาะข้อมูลที่ต้องการเชื่อมกับบัญชีของคุณ ทุกช่องเป็นตัวเลือก</p></header>
+<div class="notice"><strong>โหมดทดลอง · ใช้ข้อมูลสมมติเท่านั้น</strong><p>แบบฟอร์มนี้ไม่ส่งข้อมูล ไม่บันทึกข้อมูลลงเครื่องหรือเซิร์ฟเวอร์ และไม่ยืนยันตัวตนจริง รหัสที่กรอกเองยังไม่ได้รับการตรวจสอบ</p></div>
+<section class="panel" aria-labelledby="country-title"><h2 id="country-title">ประเทศ</h2><label for="country">รหัสประเทศ (ISO 3166-1 alpha-2)</label><input id="country" class="country" maxlength="2" placeholder="เช่น TH" autocomplete="off" autocapitalize="characters" spellcheck="false"><p class="muted">ระบุประเทศที่เกี่ยวข้องกับโปรไฟล์ ไม่ใช่หลักฐานสัญชาติ ตัวอย่าง TH = ประเทศไทย</p></section>
+<section class="panel" aria-labelledby="id-title"><h2 id="id-title">รหัสประจำตัว</h2><div id="rows"></div><button id="add" type="button">+ เพิ่มรหัสสากลหรือรหัสอื่น</button><p class="muted">ประเทศผู้ออกและหน่วยงานผู้ออกแยกกันได้ รหัสที่มีเลขศูนย์นำหน้าหรืออักขระจะไม่ถูกแปลงเป็นตัวเลข</p></section>
+<section class="panel"><div class="actions"><button type="button" id="preview" class="primary">ตรวจสอบตัวอย่าง</button><button type="button" id="clear">ล้างข้อมูลทั้งหมด</button></div><div id="status" class="status" role="status" aria-live="polite"></div></section>
+</main>
+<script>
+"use strict";
+const types = [
+["national_id","รหัสประจำตัวประชาชน"],["student_id","รหัสนักเรียน / นักศึกษา"],
+["researcher_id","รหัสนักวิจัยอื่น ๆ"],["employee_id","รหัสพนักงาน / ทำงาน"],
+["company_id","รหัสทะเบียนบริษัท / องค์กร"],["orcid","ORCID iD"],["isni","ISNI"],
+["viaf","VIAF"],["ror","ROR"],["lei","LEI"],["wikidata","Wikidata QID"],
+["doi","DOI (รหัสผลงาน)"],["did","W3C DID"],["other","รหัสอื่น / ระบุหน่วยงาน"]
+];
+const initial = ["national_id","student_id","researcher_id","employee_id","company_id","orcid"];
+const container = document.getElementById("rows"), status = document.getElementById("status"), country = document.getElementById("country");
+let serial=0;
+function element(tag,cls){const e=document.createElement(tag);if(cls)e.className=cls;return e}
+function field(row,labelText,control,cls){const wrap=element("div",cls);const label=element("label");label.textContent=labelText;label.htmlFor=control.id;wrap.append(label,control);row.append(wrap)}
+function input(id,placeholder,secret,max){const e=element("input");e.id=id;e.type=secret?"password":"text";e.placeholder=placeholder;e.maxLength=max;e.autocomplete="off";e.spellcheck=false;return e}
+function addRow(kind="other"){
+ if(container.children.length>=50)return;
+ const n=++serial,row=element("div","row");
+ const choice=element("select");choice.id="kind-"+n;choice.dataset.field="kind";
+ for(const [value,label] of types){const option=element("option");option.value=value;option.textContent=label;choice.append(option)}
+ choice.value=kind;field(row,"ประเภทรหัส",choice,"kind");
+ const code=input("code-"+n,"เว้นว่างได้",true,256);code.dataset.field="code";field(row,"หมายเลขหรือรหัส",code);
+ const issuer=input("issuer-"+n,"เช่น มหาวิทยาลัย",false,256);issuer.dataset.field="issuer";field(row,"หน่วยงานผู้ออก",issuer);
+ const cc=input("cc-"+n,"TH",false,2);cc.dataset.field="country";cc.autocapitalize="characters";field(row,"ประเทศผู้ออก",cc);
+ const remove=element("button","remove");remove.type="button";remove.textContent="ลบ";remove.setAttribute("aria-label","ลบรหัสรายการนี้");remove.addEventListener("click",()=>{row.remove();status.textContent="";document.getElementById("add").disabled=false});
+ row.append(remove);container.append(row);
+ document.getElementById("add").disabled=container.children.length>=50;
+}
+function reset(){country.value="";container.replaceChildren();for(const t of initial)addRow(t);status.textContent=""}
+function validCountry(value){return value===""||/^[A-Z]{2}$/.test(value)}
+document.getElementById("add").addEventListener("click",()=>{addRow();status.textContent=""});
+document.getElementById("clear").addEventListener("click",reset);
+document.getElementById("preview").addEventListener("click",()=>{
+ const profileCountry=country.value.trim().toUpperCase();
+ if(!validCountry(profileCountry)){status.textContent="กรุณาใช้รหัสประเทศ 2 ตัวอักษร";return}
+ let count=0;let invalid=0;
+ for(const row of container.children){
+  const code=row.querySelector('[data-field="code"]').value.trim();
+  const cc=row.querySelector('[data-field="country"]').value.trim().toUpperCase();
+  const issuer=row.querySelector('[data-field="issuer"]').value.trim();
+  if(code){count++;if(!validCountry(cc)||(row.querySelector('[data-field="kind"]').value==="other"&&!issuer))invalid++}
+  else if(issuer||cc)invalid++;
+ }
+ if(invalid){status.textContent="พบ "+invalid+" รายการที่ข้อมูลไม่ครบหรือประเทศผู้ออกไม่ถูกต้อง กรุณาตรวจสอบ";return}
+ status.textContent="กรอกแล้ว "+count+" รายการ · สถานะ: ยังไม่ตรวจสอบ\nตรวจเฉพาะรูปแบบเบื้องต้น ยังไม่ได้บันทึกหรือส่งข้อมูลใด ๆ";
+});
+reset();
+</script></body></html>
