@@ -31,13 +31,13 @@ input:focus,select:focus,button:focus-visible{outline:3px solid #79a9d7;outline-
 <script>
 "use strict";
 const types = [
-["national_id","รหัสประจำตัวประชาชน"],["student_id","รหัสนักเรียน / นักศึกษา"],
+["national_id","รหัสประจำตัวประชาชน"],["driver_license","เลขใบขับขี่"],["student_id","รหัสนักเรียน / นักศึกษา"],
 ["researcher_id","รหัสนักวิจัยอื่น ๆ"],["employee_id","รหัสพนักงาน / ทำงาน"],
 ["company_id","รหัสทะเบียนบริษัท / องค์กร"],["orcid","ORCID iD"],["isni","ISNI"],
 ["viaf","VIAF"],["ror","ROR"],["lei","LEI"],["wikidata","Wikidata QID"],
 ["doi","DOI (รหัสผลงาน)"],["did","W3C DID"],["other","รหัสอื่น / ระบุหน่วยงาน"]
 ];
-const initial = ["national_id","student_id","researcher_id","employee_id","company_id","orcid"];
+const initial = ["national_id","driver_license","student_id","researcher_id","employee_id","company_id","orcid"];
 const container = document.getElementById("rows"), status = document.getElementById("status"), country = document.getElementById("country");
 let serial=0;
 function element(tag,cls){const e=document.createElement(tag);if(cls)e.className=cls;return e}
