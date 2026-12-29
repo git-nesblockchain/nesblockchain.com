@@ -1,0 +1,16 @@
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.4
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: "${NES_OIDC_ADMIN_USER:-nes-admin}"
+      KC_BOOTSTRAP_ADMIN_PASSWORD: "${NES_OIDC_ADMIN_PASSWORD:?Set a unique password in your local environment}"
+      KC_HOSTNAME: "http://127.0.0.1:8181"
+    ports:
+      - "127.0.0.1:8181:8080"
+    volumes:
+      - keycloak-pilot-data:/opt/keycloak/data
+      - ./nes-pilot-realm.json:/opt/keycloak/data/import/nes-pilot-realm.json:ro
+    restart: unless-stopped
+volumes:
+  keycloak-pilot-data:
